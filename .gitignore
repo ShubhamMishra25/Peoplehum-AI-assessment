@@ -24,3 +24,5 @@ frontend/dist/
 Thumbs.db
 .vscode/
 .idea/
+
+implementation-plan.md
