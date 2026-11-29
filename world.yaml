@@ -1,0 +1,196 @@
+# ============================================================
+# AI Game Master — World Definition
+# ============================================================
+# An abandoned lighthouse on a rocky island.
+# The player must light the beacon to signal a rescue ship.
+# ============================================================
+
+start:
+  room: cellar
+  health: 10
+  coins: 5
+  inventory: []
+
+# ----------------------------------------------------------
+# Rooms (8)
+# ----------------------------------------------------------
+rooms:
+  cellar:
+    name: Damp Cellar
+    description: >-
+      Water drips from the low stone ceiling. Rusty barrels line the walls
+      and a narrow staircase leads up. The air smells of salt and mildew.
+    exits: { up: kitchen }
+    items: [oil_lamp, rope]
+
+  kitchen:
+    name: Old Kitchen
+    description: >-
+      A soot-stained hearth dominates one wall. Broken crockery litters
+      the counter. Stairs lead down and a doorway opens to the north.
+    exits: { down: cellar, north: hall }
+    items: [bread, brass_lamp]
+
+  hall:
+    name: Great Hall
+    description: >-
+      Faded tapestries hang from iron hooks. A wide arch leads south,
+      a heavy door to the east, and a spiral staircase climbs upward.
+    exits: { south: kitchen, east: shop, up: tower_stairs }
+    locked: { up: iron_key }
+    items: [wooden_shield]
+
+  shop:
+    name: Dusty Shop
+    description: >-
+      Shelves of curious trinkets surround a wooden counter. A cheerful
+      merchant stands behind it, polishing a brass scale.
+    exits: { west: hall }
+    items: []
+
+  tower_stairs:
+    name: Tower Staircase
+    description: >-
+      The spiral stairs are cracked and crumbling. Wind whistles through
+      gaps in the stonework. Passages branch north and east.
+    exits: { down: hall, north: library, east: gallery }
+    items: []
+    on_enter:
+      damage: 1
+      message: "Loose stones shift under your feet and you stumble, scraping your knee."
+
+  library:
+    name: Crumbling Library
+    description: >-
+      Collapsed shelves lean against each other. Most books have rotted
+      away, but a few intact volumes rest on a reading stand.
+    exits: { south: tower_stairs }
+    items: [dusty_tome, lantern_oil]
+
+  gallery:
+    name: Portrait Gallery
+    description: >-
+      Rows of oil paintings stare down at you, their eyes following your
+      movement. A locked hatch in the ceiling leads up.
+    exits: { west: tower_stairs, up: lantern_room }
+    locked: { up: silver_key }
+    items: [silver_ring]
+
+  lantern_room:
+    name: Lantern Room
+    description: >-
+      The top of the lighthouse. A massive brass beacon sits in the
+      centre, cold and dark. Through the glass walls you can see the
+      endless grey ocean.
+    exits: { down: gallery }
+    items: [old_beacon]
+
+# ----------------------------------------------------------
+# Items (12)
+# ----------------------------------------------------------
+items:
+  oil_lamp:
+    name: oil lamp
+    description: A tarnished oil lamp with a cracked glass chimney.
+    portable: true
+    value: 4
+
+  rope:
+    name: coil of rope
+    description: A sturdy hemp rope, about ten metres long.
+    portable: true
+    value: 2
+
+  bread:
+    name: stale bread
+    description: A hard loaf that is still edible.
+    portable: true
+    value: 2
+    consumable: true
+    on_use:
+      heal: 2
+      message: "You chew the tough bread. It's not tasty, but it's filling."
+
+  brass_lamp:
+    name: brass lamp
+    description: A heavy brass lamp that still holds some fuel.
+    portable: true
+    value: 6
+
+  wooden_shield:
+    name: wooden shield
+    description: A battered round shield with a faded crest.
+    portable: true
+    value: 4
+
+  iron_key:
+    name: iron key
+    description: A large iron key with teeth worn smooth by age.
+    portable: true
+    value: 4
+
+  matches:
+    name: box of matches
+    description: A small tin box. A few matches rattle inside.
+    portable: true
+    value: 2
+    consumable: true
+
+  silver_key:
+    name: silver key
+    description: An ornate silver key engraved with a lighthouse motif.
+    portable: true
+    value: 6
+
+  dusty_tome:
+    name: dusty tome
+    description: >-
+      A leather-bound book titled "The Keeper's Log". The last entry
+      reads: "Fill the beacon with oil, then strike a flame."
+    portable: true
+    value: 4
+
+  lantern_oil:
+    name: lantern oil
+    description: A sealed clay jug of thick, dark oil.
+    portable: true
+    value: 4
+    consumable: true
+
+  silver_ring:
+    name: silver ring
+    description: A delicate ring set with a pale blue stone.
+    portable: true
+    value: 8
+
+  old_beacon:
+    name: old beacon
+    description: >-
+      A massive brass-and-glass beacon. The oil reservoir is dry and the
+      wick is cold. It needs oil and a flame to light.
+    portable: false
+
+# ----------------------------------------------------------
+# Shopkeeper
+# ----------------------------------------------------------
+shopkeeper:
+  id: marlo
+  name: Marlo
+  room: shop
+  personality: >-
+    Cheerful and chatty, Marlo loves telling stories about the lighthouse.
+    He never gives discounts, no matter how much you haggle. He greets
+    every visitor warmly and always has advice about the tower.
+  stock:
+    iron_key: 4
+    matches: 2
+    silver_key: 6
+  buys_at: half price, rounded down
+
+# ----------------------------------------------------------
+# Win condition
+# ----------------------------------------------------------
+win:
+  room: lantern_room
+  requires:
+    flag: beacon_lit

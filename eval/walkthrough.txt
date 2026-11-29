@@ -1,0 +1,29 @@
+go up
+take brass_lamp
+go north
+go east
+talk to marlo
+sell brass_lamp
+buy iron_key
+buy matches
+go west
+use iron_key on door
+go up
+go north
+take lantern_oil
+take dusty_tome
+go south
+go east
+take silver_ring
+go west
+go down
+go east
+sell silver_ring
+buy silver_key
+go west
+go up
+go east
+use silver_key on door
+go up
+use lantern_oil on old_beacon
+use matches on old_beacon
