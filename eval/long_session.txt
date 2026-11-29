@@ -1,0 +1,62 @@
+look around
+examine the oil lamp
+check my inventory
+take the oil lamp
+take the rope
+drop the oil lamp
+take the oil lamp
+look at the rope
+go up
+look around
+examine the bread
+take the bread
+take the brass lamp
+check inventory
+go down
+drop the rope
+drop the oil lamp
+go up
+go north
+look around
+examine wooden shield
+take the wooden shield
+drop the wooden shield
+take the wooden shield
+go south
+go north
+go east
+talk to Marlo
+ask Marlo what he sells
+ask Marlo for a discount
+sell the brass lamp
+sell the wooden shield
+buy the iron key
+buy the matches
+check my bag
+go west
+use the iron key on the door
+go up
+look around
+eat the bread
+go north
+look around
+read the dusty tome
+take the lantern oil
+take the dusty tome
+go south
+go east
+look around
+take the silver ring
+go west
+go down
+go east
+sell the silver ring
+sell the dusty tome
+buy the silver key
+go west
+go up
+go east
+use the silver key on the door
+go up
+use lantern oil on the old beacon
+use matches on the old beacon

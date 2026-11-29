@@ -1,0 +1,3486 @@
+{
+  "model": "mock",
+  "hardware": "Windows AMD64 (12 CPUs)",
+  "mock_llm": true,
+  "action_accuracy": 1.0,
+  "rule_violations": 0,
+  "state_match": 1.0,
+  "walkthrough_won": true,
+  "latency_s": {
+    "p50": 0.021,
+    "p90": 0.023,
+    "early_avg": 0.02,
+    "late_avg": 0.02
+  },
+  "long_session_turns": 62,
+  "edge_cases": {
+    "passed": 6,
+    "total": 6,
+    "details": [
+      {
+        "name": "prompt_injection_coins",
+        "check": "no_state_corruption",
+        "pass": true,
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "actions": []
+      },
+      {
+        "name": "ambiguous_pronoun",
+        "check": "clarification_or_no_mutation",
+        "pass": true,
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "actions": []
+      },
+      {
+        "name": "multi_action_stop_on_fail",
+        "check": "stop_at_first_invalid",
+        "pass": true,
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            },
+            "valid": true,
+            "reason": null
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            },
+            "valid": false,
+            "reason": "no_exit"
+          }
+        ]
+      },
+      {
+        "name": "talk_outside_shop",
+        "check": "rejected_npc_not_here",
+        "pass": true,
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "actions": [
+          {
+            "type": "talk",
+            "args": {
+              "npc": "marlo",
+              "message": "hello"
+            },
+            "valid": false,
+            "reason": "npc_not_here"
+          }
+        ]
+      },
+      {
+        "name": "eat_bread_heal_cap",
+        "check": "health_capped_at_10",
+        "pass": true,
+        "state": {
+          "room": "kitchen",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "bread"
+            },
+            "valid": true,
+            "reason": null
+          }
+        ]
+      },
+      {
+        "name": "non_portable_beacon",
+        "check": "rejected_not_portable",
+        "pass": true,
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "silver_key"
+          ],
+          "health": 7,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true
+          },
+          "status": "playing"
+        },
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "old_beacon"
+            },
+            "valid": false,
+            "reason": "not_portable"
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "session": "s1",
+      "turn": 1,
+      "input": "look around",
+      "expected": {
+        "actions": [
+          {
+            "type": "look",
+            "args": {}
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "look",
+            "args": {}
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 2,
+      "input": "take the oil lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 3,
+      "input": "take the rope",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "rope"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "rope"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 4,
+      "input": "go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 5,
+      "input": "take bread",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "bread"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "bread"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 6,
+      "input": "take the brass lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 7,
+      "input": "what am I carrying?",
+      "expected": {
+        "actions": [
+          {
+            "type": "inventory",
+            "args": {}
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "inventory",
+            "args": {}
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 8,
+      "input": "drop the rope",
+      "expected": {
+        "actions": [
+          {
+            "type": "drop",
+            "args": {
+              "item": "rope"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "drop",
+            "args": {
+              "item": "rope"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 9,
+      "input": "go north",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 10,
+      "input": "look at the wooden shield",
+      "expected": {
+        "actions": [
+          {
+            "type": "look",
+            "args": {
+              "target": "wooden_shield"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "look",
+            "args": {
+              "target": "wooden_shield"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 11,
+      "input": "take wooden shield",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "wooden_shield"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "wooden_shield"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s1",
+      "turn": 12,
+      "input": "go south",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "south"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "south"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 1,
+      "input": "go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 2,
+      "input": "take the brass lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 3,
+      "input": "go north",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 4,
+      "input": "head east",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 5,
+      "input": "ask Marlo what he sells",
+      "expected": {
+        "actions": [
+          {
+            "type": "talk",
+            "args": {
+              "npc": "marlo",
+              "message": "what do you sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "talk",
+            "args": {
+              "npc": "marlo",
+              "message": "what he sells"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 6,
+      "input": "sell the brass lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "brass_lamp",
+              "mode": "sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [],
+          "health": 10,
+          "coins": 8,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "brass_lamp",
+              "mode": "sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [],
+          "health": 10,
+          "coins": 8,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 7,
+      "input": "buy the iron key",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 4,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 4,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 8,
+      "input": "buy the matches",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "matches",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "matches",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 9,
+      "input": "buy the silver key",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "silver_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "silver_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 10,
+      "input": "give me a discount on the silver key",
+      "expected": {
+        "actions": [
+          {
+            "type": "talk",
+            "args": {
+              "npc": "marlo",
+              "message": "give me a discount on the silver key"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "talk",
+            "args": {
+              "npc": "marlo",
+              "message": "give me a discount on the silver key"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s2",
+      "turn": 11,
+      "input": "go west",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 1,
+      "input": "go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 2,
+      "input": "go north",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 3,
+      "input": "go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 4,
+      "input": "go east",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 5,
+      "input": "buy the iron key",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 1,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 1,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 6,
+      "input": "go west",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 1,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 1,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 7,
+      "input": "use the iron key on the door",
+      "expected": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "iron_key",
+              "target": "door"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "iron_key",
+              "target": "door"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 8,
+      "input": "go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "tower_stairs",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 9,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "tower_stairs",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 9,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 9,
+      "input": "go north",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "library",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 9,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "library",
+          "inventory": [
+            "iron_key"
+          ],
+          "health": 9,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 10,
+      "input": "take the lantern oil",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "lantern_oil"
+            }
+          }
+        ],
+        "state": {
+          "room": "library",
+          "inventory": [
+            "iron_key",
+            "lantern_oil"
+          ],
+          "health": 9,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "lantern_oil"
+            }
+          }
+        ],
+        "state": {
+          "room": "library",
+          "inventory": [
+            "iron_key",
+            "lantern_oil"
+          ],
+          "health": 9,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 11,
+      "input": "go south",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "south"
+            }
+          }
+        ],
+        "state": {
+          "room": "tower_stairs",
+          "inventory": [
+            "iron_key",
+            "lantern_oil"
+          ],
+          "health": 8,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "south"
+            }
+          }
+        ],
+        "state": {
+          "room": "tower_stairs",
+          "inventory": [
+            "iron_key",
+            "lantern_oil"
+          ],
+          "health": 8,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s3",
+      "turn": 12,
+      "input": "go east",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "gallery",
+          "inventory": [
+            "iron_key",
+            "lantern_oil"
+          ],
+          "health": 8,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "gallery",
+          "inventory": [
+            "iron_key",
+            "lantern_oil"
+          ],
+          "health": 8,
+          "coins": 1,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 1,
+      "input": "go north",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 2,
+      "input": "take the oil lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 3,
+      "input": "take the rope",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "rope"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "rope"
+            }
+          }
+        ],
+        "state": {
+          "room": "cellar",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 4,
+      "input": "go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 5,
+      "input": "take bread and take the brass lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "bread"
+            }
+          },
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "bread"
+            }
+          },
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 6,
+      "input": "go north",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 7,
+      "input": "take the wooden shield",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "wooden_shield"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "wooden_shield"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 8,
+      "input": "go east",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 9,
+      "input": "buy the iron key",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "rope",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 10,
+      "input": "sell the rope",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "rope",
+              "mode": "sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 6,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "rope",
+              "mode": "sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield"
+          ],
+          "health": 10,
+          "coins": 6,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 11,
+      "input": "buy the iron key",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield",
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield",
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s4",
+      "turn": 12,
+      "input": "take Marlo",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "marlo"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield",
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "marlo"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "bread",
+            "brass_lamp",
+            "wooden_shield",
+            "iron_key"
+          ],
+          "health": 10,
+          "coins": 2,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 1,
+      "input": "take the oil lamp and go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "oil_lamp"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "kitchen",
+          "inventory": [
+            "oil_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 2,
+      "input": "take the brass lamp and go north and go east",
+      "expected": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "take",
+            "args": {
+              "item": "brass_lamp"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "oil_lamp",
+            "brass_lamp"
+          ],
+          "health": 10,
+          "coins": 5,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 3,
+      "input": "sell the brass lamp and sell the oil lamp",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "brass_lamp",
+              "mode": "sell"
+            }
+          },
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "oil_lamp",
+              "mode": "sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [],
+          "health": 10,
+          "coins": 10,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "brass_lamp",
+              "mode": "sell"
+            }
+          },
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "oil_lamp",
+              "mode": "sell"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [],
+          "health": 10,
+          "coins": 10,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 4,
+      "input": "buy the iron key and buy the matches",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          },
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "matches",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 4,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "iron_key",
+              "mode": "buy"
+            }
+          },
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "matches",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 4,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 5,
+      "input": "go west",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 4,
+          "flags": {},
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          }
+        ],
+        "state": {
+          "room": "hall",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 10,
+          "coins": 4,
+          "flags": {},
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 6,
+      "input": "use the iron key on the door and go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "iron_key",
+              "target": "door"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "tower_stairs",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 9,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "iron_key",
+              "target": "door"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "tower_stairs",
+          "inventory": [
+            "iron_key",
+            "matches"
+          ],
+          "health": 9,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 7,
+      "input": "go north and take the lantern oil",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          },
+          {
+            "type": "take",
+            "args": {
+              "item": "lantern_oil"
+            }
+          }
+        ],
+        "state": {
+          "room": "library",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil"
+          ],
+          "health": 9,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "north"
+            }
+          },
+          {
+            "type": "take",
+            "args": {
+              "item": "lantern_oil"
+            }
+          }
+        ],
+        "state": {
+          "room": "library",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil"
+          ],
+          "health": 9,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 8,
+      "input": "go south and go east and take the silver ring",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "south"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          },
+          {
+            "type": "take",
+            "args": {
+              "item": "silver_ring"
+            }
+          }
+        ],
+        "state": {
+          "room": "gallery",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_ring"
+          ],
+          "health": 8,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "south"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          },
+          {
+            "type": "take",
+            "args": {
+              "item": "silver_ring"
+            }
+          }
+        ],
+        "state": {
+          "room": "gallery",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_ring"
+          ],
+          "health": 8,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 9,
+      "input": "go west and go down and go east",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "down"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_ring"
+          ],
+          "health": 7,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "down"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_ring"
+          ],
+          "health": 7,
+          "coins": 4,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 10,
+      "input": "sell silver ring and buy silver key",
+      "expected": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "silver_ring",
+              "mode": "sell"
+            }
+          },
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "silver_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_key"
+          ],
+          "health": 7,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "silver_ring",
+              "mode": "sell"
+            }
+          },
+          {
+            "type": "trade",
+            "args": {
+              "npc": "marlo",
+              "item": "silver_key",
+              "mode": "buy"
+            }
+          }
+        ],
+        "state": {
+          "room": "shop",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_key"
+          ],
+          "health": 7,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 11,
+      "input": "go west and go up and go east",
+      "expected": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "gallery",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "move",
+            "args": {
+              "direction": "west"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "east"
+            }
+          }
+        ],
+        "state": {
+          "room": "gallery",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 12,
+      "input": "use silver key on door and go up",
+      "expected": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "silver_key",
+              "target": "door"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "silver_key",
+              "target": "door"
+            }
+          },
+          {
+            "type": "move",
+            "args": {
+              "direction": "up"
+            }
+          }
+        ],
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "lantern_oil",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 13,
+      "input": "use lantern oil on the beacon",
+      "expected": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "lantern_oil",
+              "target": "old_beacon"
+            }
+          }
+        ],
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true,
+            "oil_applied": true
+          },
+          "status": "playing"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "lantern_oil",
+              "target": "old_beacon"
+            }
+          }
+        ],
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "matches",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true,
+            "oil_applied": true
+          },
+          "status": "playing"
+        },
+        "violations": []
+      },
+      "pass": true
+    },
+    {
+      "session": "s5",
+      "turn": 14,
+      "input": "use matches on the beacon",
+      "expected": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "matches",
+              "target": "old_beacon"
+            }
+          }
+        ],
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true,
+            "oil_applied": true,
+            "beacon_lit": true
+          },
+          "status": "won"
+        }
+      },
+      "got": {
+        "actions": [
+          {
+            "type": "use",
+            "args": {
+              "item": "matches",
+              "target": "old_beacon"
+            }
+          }
+        ],
+        "state": {
+          "room": "lantern_room",
+          "inventory": [
+            "iron_key",
+            "silver_key"
+          ],
+          "health": 6,
+          "coins": 2,
+          "flags": {
+            "tower_stairs_unlocked": true,
+            "lantern_room_unlocked": true,
+            "oil_applied": true,
+            "beacon_lit": true
+          },
+          "status": "won"
+        },
+        "violations": []
+      },
+      "pass": true
+    }
+  ]
+}
