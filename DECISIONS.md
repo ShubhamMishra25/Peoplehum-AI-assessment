@@ -36,3 +36,8 @@ Log 5–10 key decisions here as the project progresses (choice, alternatives co
 - **Choice:** Built a complete 8-room, 12-item, 2-lock, 1-shopkeeper world in `world.yaml` and `RULES.md` matching Section 5 of the brief while waiting for the candidate starter kit, with `engine.py` loading all rooms, items, prices, and win conditions from `world.yaml` at startup.
 - **Alternatives:** Hard-coding rooms/items or blocking implementation until the email reply arrived.
 - **Why:** Satisfies FR-1 and lets us build and test every rule end-to-end; swapping in another `world.yaml` requires no code changes beyond any custom item-interaction rules.
+
+## 8. Grounded room facts & input sanitization
+- **Choice:** Pass explicit `Room Facts` (`NPCs present: none`, visible items, exits with lock status) and `move(direction)` outcomes to `narrator.py`, sanitize/cap player input (`500` chars in parser, `300` chars single-line in narrator), and short-circuit empty inputs before calling the LLM.
+- **Alternatives:** Passing only action results to the narrator and letting it infer room contents, or forwarding raw multi-kilobyte inputs to the LLM.
+- **Why:** Live testing with `qwen3:1.7b` showed the narrator hallucinated figures and furniture when room facts were omitted; grounding and sanitization eliminated hallucinations and waste on empty/noisy inputs.

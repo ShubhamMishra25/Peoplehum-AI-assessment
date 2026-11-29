@@ -19,6 +19,9 @@
 3. **Mock parser `talk` phrasing assertion mismatch (caught by unit test):**
    - **What happened:** `mock_parse("ask Marlo what he sells")` produced `message="what he sells"` while the sample session had `"what do you sell"`.
    - **How it was caught & fixed:** Caught by `test_mock_mode_replays_all_sample_sessions`; relaxed `talk` message comparison to check `type == "talk"`, `npc`, and non-empty `message`.
+4. **Live-play narrator hallucinations and vague `look` targets (caught by playing the UI + reading `logs/turns.jsonl`):**
+   - **What happened:** During live testing with `qwen3:1.7b`, asking `"who do i see"` caused the narrator to invent `"a figure standing near the hearth"`, `"take the oil lamp and go up"` narrated moving `"north"` instead of `"up"`, and `"what do you see"` parsed as `look(target="nothing")` (rejected as `target_not_found`).
+   - **How it was caught & fixed:** Inspected raw parser/narrator logs in `logs/turns.jsonl`. Added explicit `Room Facts` (`NPCs present: none`, items, exits) and `move(direction)` outcomes to `narrator.py`, plus vague-target normalization (`"nothing"` → `{}`) and move rules in `parser.py`.
 
 ## Hours Spent
-- *(Update total hours at submission — currently ~4.5h across setup, Phase 1, Phase 2, and Phase 3)*
+- **~8.0 hours** across initial setup, rule engine, LLM parser/narrator, FastAPI endpoints, eval runner + live `qwen3:1.7b` run, web UI, hardening, and documentation.
