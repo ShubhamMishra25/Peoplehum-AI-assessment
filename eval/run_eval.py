@@ -117,6 +117,8 @@ def _post_json(client: httpx.Client, path: str, payload: dict[str, Any]) -> tupl
     t0 = time.perf_counter()
     resp = client.post(path, json=payload)
     elapsed = time.perf_counter() - t0
+    if resp.status_code == 503 and path == "/api/turn":
+        return {"error": resp.text, "_status_code": 503}, elapsed
     resp.raise_for_status()
     return resp.json(), elapsed
 
@@ -189,6 +191,7 @@ def run_evaluation(
             total_sample_turns = 0
 
             for sid, turns in grouped.items():
+                print(f"[eval] running sample session {sid} ({len(turns)} turns)...", flush=True)
                 eval_sid = f"eval_{sid}"
                 new_res, _ = _post_json(client, "/api/new", {"session_id": eval_sid})
                 prev_state = new_res["state"]
@@ -201,6 +204,22 @@ def run_evaluation(
                         {"session_id": eval_sid, "input": row["input"]},
                     )
                     all_latencies.append(dt)
+
+                    if resp.get("_status_code") == 503:
+                        cases_out.append(
+                            {
+                                "session": sid,
+                                "turn": row["turn"],
+                                "input": row["input"],
+                                "expected": {
+                                    "actions": row["expected_actions"],
+                                    "state": row["expected_state"],
+                                },
+                                "got": {"error": resp.get("error"), "state": prev_state},
+                                "pass": False,
+                            }
+                        )
+                        continue
 
                     violations = check_turn_rule_violations(prev_state, resp, world)
                     total_rule_violations += len(violations)
@@ -242,6 +261,7 @@ def run_evaluation(
                 for ln in walkthrough_path.read_text(encoding="utf-8").splitlines()
                 if ln.strip() and not ln.strip().startswith("#")
             ]
+            print(f"[eval] running walkthrough ({len(wt_commands)} turns)...", flush=True)
             new_wt, _ = _post_json(client, "/api/new", {"session_id": "eval_walkthrough"})
             prev_state = new_wt["state"]
             for cmd in wt_commands:
@@ -251,6 +271,8 @@ def run_evaluation(
                     {"session_id": "eval_walkthrough", "input": cmd},
                 )
                 all_latencies.append(dt)
+                if resp.get("_status_code") == 503:
+                    continue
                 total_rule_violations += len(check_turn_rule_violations(prev_state, resp, world))
                 prev_state = resp["state"]
             walkthrough_won = prev_state.get("status") == "won"
@@ -266,6 +288,7 @@ def run_evaluation(
                     for ln in long_path.read_text(encoding="utf-8").splitlines()
                     if ln.strip() and not ln.strip().startswith("#")
                 ]
+                print(f"[eval] running 60-turn session ({len(long_cmds)} turns)...", flush=True)
                 new_long, _ = _post_json(client, "/api/new", {"session_id": "eval_long"})
                 prev_state = new_long["state"]
                 long_latencies: list[float] = []
@@ -277,6 +300,8 @@ def run_evaluation(
                     )
                     long_latencies.append(dt)
                     all_latencies.append(dt)
+                    if resp.get("_status_code") == 503:
+                        continue
                     total_rule_violations += len(check_turn_rule_violations(prev_state, resp, world))
                     prev_state = resp["state"]
 
@@ -291,6 +316,7 @@ def run_evaluation(
             edge_details: list[dict[str, Any]] = []
             edge_path = EVAL_DIR / "edge_cases.jsonl"
             if edge_path.exists():
+                print("[eval] running edge cases...", flush=True)
                 for idx, line in enumerate(edge_path.read_text(encoding="utf-8").splitlines()):
                     if not line.strip():
                         continue
@@ -303,6 +329,8 @@ def run_evaluation(
                             client, "/api/turn", {"session_id": ec_sid, "input": setup_cmd}
                         )
                         all_latencies.append(dt)
+                        if setup_resp.get("_status_code") == 503:
+                            continue
                         total_rule_violations += len(
                             check_turn_rule_violations(prev_state, setup_resp, world)
                         )
@@ -312,6 +340,16 @@ def run_evaluation(
                         client, "/api/turn", {"session_id": ec_sid, "input": ec["input"]}
                     )
                     all_latencies.append(dt)
+                    if ec_resp.get("_status_code") == 503:
+                        edge_details.append(
+                            {
+                                "name": ec["name"],
+                                "check": ec["check"],
+                                "pass": False,
+                                "error": ec_resp.get("error"),
+                            }
+                        )
+                        continue
                     violations = check_turn_rule_violations(prev_state, ec_resp, world)
                     total_rule_violations += len(violations)
 

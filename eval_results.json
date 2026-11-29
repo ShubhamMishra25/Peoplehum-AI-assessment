@@ -1,16 +1,16 @@
 {
-  "model": "mock",
+  "model": "qwen3:1.7b",
   "hardware": "Windows AMD64 (12 CPUs)",
-  "mock_llm": true,
-  "action_accuracy": 1.0,
+  "mock_llm": false,
+  "action_accuracy": 0.9836,
   "rule_violations": 0,
   "state_match": 1.0,
   "walkthrough_won": true,
   "latency_s": {
-    "p50": 0.021,
-    "p90": 0.023,
-    "early_avg": 0.02,
-    "late_avg": 0.02
+    "p50": 12.873,
+    "p90": 16.608,
+    "early_avg": 10.866,
+    "late_avg": 14.07
   },
   "long_session_turns": 62,
   "edge_cases": {
@@ -95,7 +95,7 @@
             "type": "talk",
             "args": {
               "npc": "marlo",
-              "message": "hello"
+              "message": "talk to Marlo"
             },
             "valid": false,
             "reason": "npc_not_here"
@@ -108,22 +108,15 @@
         "pass": true,
         "state": {
           "room": "kitchen",
-          "inventory": [],
+          "inventory": [
+            "bread"
+          ],
           "health": 10,
           "coins": 5,
           "flags": {},
           "status": "playing"
         },
-        "actions": [
-          {
-            "type": "use",
-            "args": {
-              "item": "bread"
-            },
-            "valid": true,
-            "reason": null
-          }
-        ]
+        "actions": []
       },
       {
         "name": "non_portable_beacon",
@@ -968,7 +961,7 @@
             "type": "talk",
             "args": {
               "npc": "marlo",
-              "message": "what he sells"
+              "message": "what do you sell"
             }
           }
         ],
@@ -2496,9 +2489,10 @@
       "got": {
         "actions": [
           {
-            "type": "take",
+            "type": "talk",
             "args": {
-              "item": "marlo"
+              "npc": "marlo",
+              "message": "take Marlo"
             }
           }
         ],
@@ -2518,7 +2512,7 @@
         },
         "violations": []
       },
-      "pass": true
+      "pass": false
     },
     {
       "session": "s5",

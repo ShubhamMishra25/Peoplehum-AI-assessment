@@ -116,9 +116,10 @@ Room Facts (truthful current state):
 Validated Outcomes:
 {outcomes_text}"""
 
+    safe_input = " ".join(player_input.split())[:300]
     return [
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": f'Player command: "{player_input}"\nWrite the in-world narration:'},
+        {"role": "user", "content": f'Player command: "{safe_input}"\nWrite the in-world narration:'},
     ]
 
 

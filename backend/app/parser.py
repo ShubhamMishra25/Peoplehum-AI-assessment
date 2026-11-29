@@ -226,6 +226,13 @@ def _normalize_actions(actions: list[ActionInput], world: WorldData) -> list[Act
     return normalized
 
 
+def sanitize_player_input(player_input: str, max_chars: int = 500) -> str:
+    """Strip control characters, collapse excess whitespace, and bound length."""
+    cleaned = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", " ", player_input)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned[:max_chars]
+
+
 def parse_player_input(
     player_input: str,
     session: SessionState,
@@ -235,8 +242,19 @@ def parse_player_input(
     mock_llm: bool = False,
 ) -> ParseResult:
     """Parse natural-language player text into validated ActionInput objects."""
+    clean_input = sanitize_player_input(player_input)
+    if not clean_input:
+        return ParseResult(
+            actions=[],
+            needs_clarification=True,
+            question="What would you like to do?",
+            raw_output="",
+            model_ms=0.0,
+            prompt_chars=0,
+        )
+
     if mock_llm or llm is None:
-        actions, needs_clarification, question = mock_parse(player_input, session, world)
+        actions, needs_clarification, question = mock_parse(clean_input, session, world)
         return ParseResult(
             actions=actions,
             needs_clarification=needs_clarification,
@@ -252,7 +270,7 @@ def parse_player_input(
             prompt_chars=0,
         )
 
-    messages = build_parser_messages(player_input, session, world)
+    messages = build_parser_messages(clean_input, session, world)
     prompt_chars = sum(len(m["content"]) for m in messages)
 
     resp = llm.chat(messages, temperature=0.0, max_tokens=300)
