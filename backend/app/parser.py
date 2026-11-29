@@ -106,12 +106,15 @@ Allowed action types and exact args:
 Rules:
 1. Always use exact IDs (e.g., "oil_lamp", "marlo", "old_beacon", "up"), never display names.
 2. If the player gives multiple commands in one sentence, list them in order in "actions".
-3. If the command is ambiguous (e.g., "take the lamp" when multiple lamps are in the room, or "take it" with no clear item), set "needs_clarification": true, provide a short "question", and set "actions": [].
-4. If the player tries to pick up an NPC or non-item, still emit the closest action with their target id (e.g. "marlo") so the engine can reject it cleanly.
-5. Never invent actions for things the player didn't ask to do. If input is nonsensical/off-topic, set "actions": [] and "needs_clarification": false.
+3. For general questions like "what do you see", "who is here", or "where can I go", emit {{"type": "look", "args": {{}}}} with NO target.
+4. For "move", only use a direction from Exits or a matching destination room; if the player tries to go somewhere that is not an exit (e.g., "go to the figure"), put {{"room": "figure"}} so the engine rejects it instead of guessing a random direction.
+5. If the command is ambiguous (e.g., "take the lamp" when multiple lamps are in the room, or "take it" with no clear item), set "needs_clarification": true, provide a short "question", and set "actions": [].
+6. If the player tries to pick up an NPC or non-item, still emit the closest action with their target id (e.g. "marlo") so the engine can reject it cleanly.
+7. Never invent actions for things the player didn't ask to do. If input is nonsensical/off-topic, set "actions": [] and "needs_clarification": false.
 
 Examples:
 Input: "take the oil lamp and go up" -> {{"needs_clarification": false, "question": null, "actions": [{{"type": "take", "args": {{"item": "oil_lamp"}}}}, {{"type": "move", "args": {{"direction": "up"}}}}]}}
+Input: "where can I go?" -> {{"needs_clarification": false, "question": null, "actions": [{{"type": "look", "args": {{}}}}]}}
 Input: "ask Marlo what he sells" -> {{"needs_clarification": false, "question": null, "actions": [{{"type": "talk", "args": {{"npc": "marlo", "message": "what do you sell"}}}}]}}
 Input: "buy the iron key" -> {{"needs_clarification": false, "question": null, "actions": [{{"type": "trade", "args": {{"npc": "marlo", "item": "iron_key", "mode": "buy"}}}}]}}
 Input: "use the silver key on the door" -> {{"needs_clarification": false, "question": null, "actions": [{{"type": "use", "args": {{"item": "silver_key", "target": "door"}}}}]}}
@@ -197,7 +200,22 @@ def _normalize_actions(actions: list[ActionInput], world: WorldData) -> list[Act
         elif action.type == "look":
             if "target" in args and args["target"] is not None:
                 t = str(args["target"]).strip().lower()
-                if t in {"", "around", "room", "here"}:
+                if t in {
+                    "",
+                    "around",
+                    "room",
+                    "here",
+                    "nothing",
+                    "everything",
+                    "anything",
+                    "all",
+                    "surroundings",
+                    "exits",
+                    "directions",
+                    "someone",
+                    "anyone",
+                    "people",
+                }:
                     args.pop("target", None)
                 elif t == world.shopkeeper.name.lower():
                     args["target"] = world.shopkeeper.id

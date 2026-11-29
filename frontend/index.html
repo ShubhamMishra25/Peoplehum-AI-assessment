@@ -3,33 +3,158 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Game Master</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-      background: #141418;
-      color: #ececf1;
-    }
-    .card {
-      background: #1e1e26;
-      border: 1px solid #2e2e3a;
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-    code {
-      background: #2a2a36;
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-    }
-  </style>
+  <title>The Lighthouse — AI Game Master</title>
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <div class="card">
-    <h1>AI Game Master</h1>
-    <p>Project setup is ready. Backend API is running at <code>/api/health</code>.</p>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="beacon-dot" aria-hidden="true"></span>
+        <div>
+          <h1>The Lighthouse</h1>
+          <p class="subtitle">AI Game Master · Session <code id="session-badge">—</code></p>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Game controls">
+        <button id="btn-new" class="btn btn-primary" type="button">New Game</button>
+        <button id="btn-save" class="btn" type="button">Save</button>
+        <button id="btn-load" class="btn" type="button">Load</button>
+        <button
+          id="btn-debug"
+          class="btn btn-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="debug-panel"
+        >
+          Debug Panel
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <!-- Left / Center: Story + Command Input -->
+      <section class="play-column" aria-label="Story and commands">
+        <div id="story-log" class="story-log" role="log" aria-live="polite"></div>
+
+        <div id="thinking-bar" class="thinking-bar hidden" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>The Game Master is thinking… <strong id="thinking-timer">0.0s</strong></span>
+        </div>
+
+        <div id="gameover-banner" class="gameover-banner hidden" role="status">
+          <span id="gameover-text"></span>
+          <button id="btn-gameover-new" class="btn btn-primary" type="button">Start New Game</button>
+        </div>
+
+        <form id="command-form" class="command-form" autocomplete="off">
+          <label for="command-input" class="sr-only">Enter your command</label>
+          <input
+            id="command-input"
+            type="text"
+            placeholder="Type what you want to do (e.g. 'take the oil lamp and go up')…"
+            maxlength="400"
+            required
+          />
+          <button id="btn-send" class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- Right Sidebar: Always-visible State Panel -->
+      <aside class="state-column" aria-label="Player state">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Current State</h2>
+            <span id="status-badge" class="badge badge-playing">playing</span>
+          </div>
+
+          <div class="stat-group">
+            <div class="stat-label">Location</div>
+            <div id="state-room" class="room-title">—</div>
+            <p id="state-room-desc" class="room-desc"></p>
+          </div>
+
+          <div class="stat-metrics">
+            <div class="metric-card">
+              <div class="stat-label">Health</div>
+              <div class="metric-value"><span id="state-health">10</span> / 10</div>
+              <div class="health-track" aria-hidden="true">
+                <div id="health-fill" class="health-fill" style="width: 100%"></div>
+              </div>
+            </div>
+            <div class="metric-card">
+              <div class="stat-label">Coins</div>
+              <div class="metric-value coin-value" id="state-coins">5</div>
+            </div>
+          </div>
+
+          <div class="stat-group">
+            <div class="stat-label-row">
+              <span class="stat-label">Inventory</span>
+              <span id="inv-count" class="muted">0 / 5</span>
+            </div>
+            <ul id="state-inventory" class="pill-list"></ul>
+          </div>
+
+          <div class="stat-group">
+            <div class="stat-label">Visible Here</div>
+            <ul id="state-room-items" class="pill-list"></ul>
+          </div>
+
+          <div class="stat-group">
+            <div class="stat-label">Exits</div>
+            <ul id="state-exits" class="exit-list"></ul>
+          </div>
+
+          <div id="shop-section" class="stat-group hidden">
+            <div class="stat-label">Shopkeeper · <span id="shop-name">Marlo</span></div>
+            <ul id="shop-stock" class="exit-list"></ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Collapsible Debug Panel -->
+      <aside id="debug-panel" class="debug-column hidden" aria-label="Developer debug panel">
+        <div class="panel debug-panel-inner">
+          <div class="panel-header">
+            <h2>Debug Trace</h2>
+            <button id="btn-clear-debug" class="btn btn-small" type="button">Clear</button>
+          </div>
+          <p class="muted debug-hint">Inspect raw model outputs, parsed actions, rule validation, and timings per turn.</p>
+          <div id="debug-list" class="debug-list"></div>
+        </div>
+      </aside>
+    </main>
   </div>
+
+  <!-- Save Modal -->
+  <div id="save-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="save-modal-title">
+    <div class="modal-card">
+      <h2 id="save-modal-title">Save Game</h2>
+      <form id="save-form">
+        <label for="save-slot-input" class="field-label">Save slot name (letters, numbers, `_`, `-`)</label>
+        <input id="save-slot-input" type="text" pattern="[A-Za-z0-9_-]{1,64}" required />
+        <p id="save-feedback" class="modal-feedback hidden"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close-modal="save-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Snapshot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Load Modal -->
+  <div id="load-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="load-modal-title">
+    <div class="modal-card">
+      <div class="panel-header">
+        <h2 id="load-modal-title">Load Saved Game</h2>
+        <button type="button" class="btn btn-small" data-close-modal="load-modal">Close</button>
+      </div>
+      <div id="load-list" class="load-list"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
 </body>
 </html>

@@ -20,3 +20,11 @@ def test_root_serves_html():
     response = asyncio.run(_get("/"))
     assert response.status_code == 200
     assert "AI Game Master" in response.text
+    assert "/static/app.js" in response.text
+
+
+def test_static_assets_served():
+    css = asyncio.run(_get("/static/style.css"))
+    js = asyncio.run(_get("/static/app.js"))
+    assert css.status_code == 200
+    assert js.status_code == 200

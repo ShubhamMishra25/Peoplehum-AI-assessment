@@ -196,3 +196,20 @@ def test_narrator_includes_shopkeeper_personality_and_rejections(world: WorldDat
     stub = _StubLLM(["Marlo chuckles warmly and refuses any discount; you're short on coins."])
     nar = narrate_turn("give me a discount", results, s, world, llm=stub)
     assert "Marlo" in nar.narration
+
+
+def test_look_nothing_normalizes_and_narrator_includes_room_facts(world: WorldData):
+    s = create_initial_session("p6", world)
+    stub = _StubLLM(['{"needs_clarification": false, "question": null, "actions": [{"type": "look", "args": {"target": "nothing"}}]}'])
+    parsed = parse_player_input("what do you see", s, world, llm=stub)
+    assert parsed.actions[0].args == {}
+
+    msgs = build_narrator_messages(
+        "who do i see",
+        [ActionResult(type="look", args={}, valid=True, reason=None)],
+        s,
+        world,
+    )
+    sys_msg = msgs[0]["content"]
+    assert "NPCs present: none" in sys_msg
+    assert "oil lamp" in sys_msg
