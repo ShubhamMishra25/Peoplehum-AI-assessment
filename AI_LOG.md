@@ -6,8 +6,8 @@
 ## Example Prompts Used
 1. *"DO the project setup first as mentioned in the AI game master md file"* — scaffolded `.gitignore`, `.env.example`, `Makefile`, FastAPI health endpoint, and docs.
 2. *"From this point give me a proper implementation plan breakdown the task into small sections"* — produced the 7-phase implementation plan prioritizing the deterministic rule engine before the UI.
-3. *"Start with the phase 1 Rule engine"* — implemented `models.py`, `world.py`, `engine.py`, `state_store.py`, and 14 unit tests including a 61-turn sample-session replay.
-4. *"Start phase 2"* / *"yes start phase 3"* — built the OpenAI-compatible `LLMClient`, `MOCK_LLM=1` fallback, structured parser with retry, grounded narrator, JSONL turn logger, and API endpoints.
+3. implement `models.py`, `world.py`, `engine.py`, `state_store.py`, and 14 unit tests including a 61-turn sample-session replay.
+4. build the OpenAI-compatible `LLMClient`, `MOCK_LLM=1` fallback, structured parser with retry, grounded narrator, JSONL turn logger, and API endpoints.
 
 ## Times the AI / Model Output Was Wrong & How It Was Caught
 1. **Assumed `/no_think` disabled Qwen3 thinking on Ollama (caught by live test & timeout):**

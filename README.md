@@ -4,14 +4,16 @@ A natural-language text adventure powered by a deterministic Python rule engine,
 
 ## Quick Start (5 commands or fewer)
 
-### Linux / macOS / Git Bash (`make`)
+### Linux / macOS / Windows (with `make`)
 ```bash
 cp .env.example .env
 make setup
 make run
 ```
 
-### Windows (PowerShell)
+*(If `backend/requirements.txt` is already installed globally or env vars like `LLM_BASE_URL`/`LLM_MODEL` are injected directly by a container, you can skip `cp`/`make setup` and run `make run` directly. On Windows, install `make` via `scoop install make` or use the PowerShell commands below.)*
+
+### Windows (PowerShell without `make`)
 ```powershell
 Copy-Item .env.example .env
 python -m venv backend\.venv
