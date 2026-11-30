@@ -94,7 +94,7 @@ Evaluated across `eval/sample_sessions.jsonl` (61 turns across 5 sessions), `eva
 ---
 
 ## Screenshots & Demo Video
-- **Demo Video (< 3 min):** `[ADD UNLISTED YOUTUBE / GOOGLE DRIVE LINK HERE]`
+- **Demo Video (< 3 min):** https://drive.google.com/file/d/1wcDUeYnjVkmxiwhtTfz-nvaLbd5XoxgE/view?usp=sharing
 - **Screenshots:** *(Add 2–3 screenshots of the Play screen, Shopkeeper interaction, and Debug Panel in `docs/screenshots/` and link below before zipping)*
   - Play screen & State panel: `docs/screenshots/play.png` *(placeholder)*
   - Debug trace panel: `docs/screenshots/debug.png` *(placeholder)*
